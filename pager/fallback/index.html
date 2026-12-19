@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Name}}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>{{.Name}}</h1></header>
+  <main>
+    {{if .Activity}}<p>Вид деятельности: {{.Activity}}</p>{{end}}
+    {{if .Registration}}<p>Дата регистрации: {{.Registration}}</p>{{end}}
+    {{if .Address}}<p>Адрес: {{.Address}}</p>{{end}}
+    <h2>Оформление</h2>
+    <p>Выбранная по умолчанию тема: {{.Theme}}. Это резервная страница.</p>
+    <p>Пять вариантов: <span class="font-1">Verdana</span>,
+       <span class="font-2">Georgia</span>, <span class="font-3">Trebuchet MS</span>,
+       <span class="font-4">Times New Roman</span>, <span class="font-5">Courier New</span>.</p>
+  </main>
+</body>
+</html>

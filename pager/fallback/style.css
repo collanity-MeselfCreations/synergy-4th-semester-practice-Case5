@@ -1,0 +1,6 @@
+/* Только резервная минимальная тема; основной дизайн хранится отдельно. */
+body {max-width:760px;margin:50px auto;padding:24px;background:#f7f8fb;color:#213245;font:16px/1.6 Arial,sans-serif;}
+header {border-bottom:3px solid #184c7a;}h1{font-size:38px;}
+.font-1{font-family:Verdana,sans-serif}.font-2{font-family:Georgia,serif}
+.font-3{font-family:'Trebuchet MS',sans-serif}.font-4{font-family:'Times New Roman',serif}
+.font-5{font-family:'Courier New',monospace}

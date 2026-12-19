@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ООО «БЕЗАМ» — демонстрационная страница</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  
+  
+  
+  <details class="theme-menu">
+    <summary class="theme-toggle" title="Выбрать оформление">
+      <span class="palette-symbol" aria-hidden="true">◐</span>
+      <span>Оформление</span>
+      <span class="toggle-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="theme-panel">
+      <p class="panel-kicker">ОФОРМЛЕНИЕ СТРАНИЦЫ</p>
+      <h2>Выбери стиль</h2>
+      <p class="panel-desc">Шрифт и цвета меняются сразу. Генератор Go запускать снова не нужно.</p>
+      
+      <fieldset class="theme-list">
+        <legend class="sr-only">Варианты оформления</legend>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-default" checked>
+          <span class="swatch" style="--swatch:#1a4777"></span>
+          <span><strong>Основная</strong><small>Arial · нейтральная</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-verdana" >
+          <span class="swatch" style="--swatch:#117a78"></span>
+          <span><strong>Вердана</strong><small>Verdana · чистая</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-georgia" >
+          <span class="swatch" style="--swatch:#7b4d83"></span>
+          <span><strong>Джорджия</strong><small>Georgia · книжная</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-trebuchet" >
+          <span class="swatch" style="--swatch:#b76930"></span>
+          <span><strong>Требуше</strong><small>Trebuchet MS · мягкая</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-times" >
+          <span class="swatch" style="--swatch:#576980"></span>
+          <span><strong>Классическая</strong><small>Times New Roman · строгая</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" id="theme-courier" >
+          <span class="swatch" style="--swatch:#3f8755"></span>
+          <span><strong>Терминал</strong><small>Courier New · моноширинная</small></span>
+        </label>
+        <label class="theme-option theme-option-secret">
+          <input type="radio" name="theme" id="theme-synergy" >
+          <span class="swatch" style="--swatch:#ed1745"></span>
+          <span><strong>Синергия ✦</strong><small>Пасхальная тема · красный / светлый</small></span>
+        </label>
+      </fieldset>
+      <p class="panel-note">* Пять дополнительных шрифтов и отдельная пасхалка.</p>
+    </div>
+  </details>
+
+  
+  <div class="site-wrap">
+    
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="В начало страницы">
+        <span class="brand-symbol" aria-hidden="true">Б</span>
+        <span class="brand-copy"><strong>ООО «БЕЗАМ»</strong><small>Демо-страница организации</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы страницы">
+        <a href="#about">Об организации</a>
+        <a href="#profile">Профиль</a>
+        <a href="#fonts">Шрифты</a>
+      </nav>
+      <span class="header-tag">ПРОЕКТ · 2026</span>
+    </header>
+
+    
+    <main id="home">
+      
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="mini-dot"></span> Учебная демонстрация · кейс №5</p>
+          <h1 id="page-title"><span>ООО «БЕЗАМ»</span></h1>
+          <p class="hero-lead">Разработка компьютерного программного обеспечения (ОКВЭД 62.01)</p>
+          <p class="hero-description">Небольшая страница с информацией об организации и вариантами оформления. HTML и CSS хранятся отдельно от генератора на Go.</p>
+          <a class="hero-button" href="#about">Об организации <span aria-hidden="true">↗</span></a>
+        </div>
+        
+        
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-decor-ring"></div>
+          <div class="hero-decor-card"><small>ОСНОВНОЙ ОКВЭД</small><strong>62.01</strong><span>Разработка ПО</span></div>
+          <div class="hero-floating-badge">с 2008 года</div>
+        </div>
+        
+        
+        <div class="synergy-hero synergy-only">
+          <div class="synergy-intro">
+            <img class="synergy-logo" src="assets/synergy-logo.png" alt="Логотип университета Синергия">
+            <p>Пасхальная тема оформления. Организация остаётся прежней — меняется только дизайн.</p>
+            <span class="synergy-alert">SYNERGY MODE ✓</span>
+          </div>
+          <div class="mascot-frame"><img src="assets/synergy-mascot.png" alt="Маскот Синергии"></div>
+        </div>
+      </section>
+
+      
+      
+      <section class="facts" aria-label="Краткие сведения">
+        <article class="fact-card"><span class="fact-number">01</span><span class="fact-caption">Дата регистрации</span><strong>23 июня 2008</strong></article>
+        <article class="fact-card"><span class="fact-number">02</span><span class="fact-caption">Основной ОКВЭД</span><strong>62.01</strong></article>
+        <article class="fact-card"><span class="fact-number">03</span><span class="fact-caption">Место регистрации</span><strong>Москва, Россия</strong></article>
+      </section>
+
+      
+
+      
+      <section id="about" class="content-section section-about">
+        <div class="section-heading"><span class="section-id">01 / СВЕДЕНИЯ</span><h2>Об организации</h2><p>Краткая информация на основании общедоступных регистрационных сведений.</p></div>
+        <div class="about-grid">
+          <article class="content-card main-card">
+            <span class="card-label">ПРОФИЛЬ ДЕЯТЕЛЬНОСТИ</span>
+            <h3>Разработка компьютерного программного обеспечения (ОКВЭД 62.01)</h3>
+            <p>Основным зарегистрированным видом деятельности ООО «БЕЗАМ» является разработка компьютерного программного обеспечения (ОКВЭД 62.01).</p>
+            <p class="quiet-note">Формулировка описывает зарегистрированный профиль, а не перечень подтверждённых проектов компании.</p>
+          </article>
+          
+          <article class="content-card compact-card">
+            
+            <span class="card-label">ЮРИДИЧЕСКИЙ АДРЕС</span>
+            <p>г. Москва, Тетеринский переулок, дом 16, офис 1 (юридический адрес)</p>
+            
+            
+            <div class="separator"></div>
+            <span class="card-label">ДАТА РЕГИСТРАЦИИ</span>
+            <p class="card-bottom">23 июня 2008 года</p>
+            
+          </article>
+          
+        </div>
+      </section>
+
+      
+      <section id="profile" class="content-section section-profile">
+        <div class="section-heading"><span class="section-id">02 / КОНЦЕПЦИЯ</span><h2>Одна страница — разные стили</h2><p>Содержание не меняется, даже когда меняется оформление.</p></div>
+        <div class="steps-grid">
+          <div class="step-card"><span class="step-icon">&lt;/&gt;</span><strong>HTML</strong><p>Заголовки, текст, блоки и изображения.</p></div>
+          <div class="step-card"><span class="step-icon">✳</span><strong>CSS</strong><p>Цвет, типографика, отступы и переключение тем.</p></div>
+          <div class="step-card"><span class="step-icon">{ }</span><strong>Go</strong><p>Позже подставит данные организации в шаблон.</p></div>
+        </div>
+      </section>
+
+      
+      <section id="fonts" class="content-section section-fonts">
+        <div class="section-heading"><span class="section-id">03 / ТИПОГРАФИКА</span><h2>Пять вариантов шрифтов</h2><p>Образцы показывают возможное оформление. Официальный шрифт ООО «БЕЗАМ» не подтверждён.</p></div>
+        <div class="font-grid">
+          <article class="font-sample"><span>01 · VERDANA</span><strong style="font-family:Verdana,Geneva,sans-serif">Программные решения</strong></article>
+          <article class="font-sample"><span>02 · GEORGIA</span><strong style="font-family:Georgia,serif">Программные решения</strong></article>
+          <article class="font-sample"><span>03 · TREBUCHET MS</span><strong style="font-family:'Trebuchet MS',Arial,sans-serif">Программные решения</strong></article>
+          <article class="font-sample"><span>04 · TIMES NEW ROMAN</span><strong style="font-family:'Times New Roman',serif">Программные решения</strong></article>
+          <article class="font-sample"><span>05 · COURIER NEW</span><strong style="font-family:'Courier New',monospace">Программные решения</strong></article>
+        </div>
+      </section>
+    </main>
+
+    
+    <footer class="site-footer">
+      <span><strong>ООО «БЕЗАМ»</strong> <span class="footer-dot">·</span> демонстрационная страница</span>
+      <span>Проект создан в рамках выполнения кейс-задачи № 5 технологической (проектно-технологической) практики Университета «Синергия», 2026 г.</span>
+      <a href="#home">Наверх ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

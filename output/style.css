@@ -1,0 +1,185 @@
+/* BEZAM Page Prototype — весь дизайн отдельно от программы Go.
+   Здесь нет JavaScript и внешних зависимостей. */
+/* :root — корневой элемент документа. color-scheme сообщает браузеру режим встроенных элементов. */
+:root { color-scheme:light; }
+/* box-sizing:border-box: padding и рамка входят в заданную ширину блока. */
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+/* BODY хранит базовую палитру в CSS-переменных --accent, --page, --font и т.д. */
+body {
+  --accent:#184c7a; --accent-strong:#123961; --accent-soft:#e6f0fa;
+  --page:#f5f7fa; --panel:#ffffff; --ink:#172a3d; --sub:#556b81;
+  --line:#dae3ec; --hero:#edf3f9; --font:Arial,Helvetica,sans-serif;
+  margin:0; background:var(--page); color:var(--ink); font-family:var(--font);
+  font-size:16px; line-height:1.55; transition:background .22s,color .22s;
+}
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
+img { max-width:100%; display:block; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+/* Внешняя рамка: ограничивает ширину, центрирует страницу. */
+.site-wrap { max-width:1200px;margin:auto;padding:0 28px; }
+/* Шапка: display:flex строит ряд элементов без ручных координат. */
+.topbar { display:flex;align-items:center;gap:26px;padding:26px 0;min-height:110px; }
+.brand { display:flex;align-items:center;gap:12px;flex-shrink:0; }
+.brand-symbol { display:grid;place-items:center;width:45px;height:45px;border-radius:12px;background:var(--accent);color:white;font-size:26px;font-weight:800; }
+.brand-copy { display:flex;flex-direction:column;line-height:1.12; }
+.brand-copy strong { font-family:Arial,Helvetica,sans-serif;font-size:23px;letter-spacing:-.7px; }
+.brand-copy small { margin-top:5px;color:var(--sub);font:11px Arial,Helvetica,sans-serif;letter-spacing:.25px; }
+.site-nav { display:flex;gap:29px;margin-left:auto; }
+.site-nav a { font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap; }
+.site-nav a:hover,.site-footer a:hover { color:var(--accent); }
+.header-tag { margin-left:12px;margin-right:134px;font-size:11px;letter-spacing:.13em;color:var(--sub);white-space:nowrap;font-weight:bold; }
+/* Главный баннер: CSS Grid делит его на две колонки. */
+.hero { position:relative;display:grid;grid-template-columns:1.12fr .88fr;min-height:490px;border-radius:24px;padding:70px 67px;background:var(--hero);overflow:hidden;isolation:isolate; }
+.hero:before { content:"";position:absolute;inset:auto -12% -220px auto;height:480px;width:480px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:50%;opacity:.8; }
+.hero-copy { z-index:2;max-width:640px; }
+.eyebrow,.card-label,.section-id,.panel-kicker { font-family:Arial,Helvetica,sans-serif;letter-spacing:.12em;font-size:11px;font-weight:800; }
+.eyebrow { color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:9px;margin:0 0 26px; }
+.mini-dot { width:8px;height:8px;background:var(--accent);border-radius:50%; }
+h1,h2,h3,p { margin-top:0; }
+.hero h1 { font-size:clamp(54px,6.3vw,84px);line-height:1.01;letter-spacing:-.065em;font-weight:850;margin:0 0 21px;overflow-wrap:anywhere; }
+.hero h1 span { color:var(--accent); }
+.hero-lead { font-size:21px;line-height:1.35;font-weight:700;max-width:490px;margin-bottom:16px; }
+.hero-description { color:var(--sub);font-size:15px;max-width:495px;line-height:1.8;margin-bottom:25px; }
+.hero-button { display:inline-flex;align-items:center;gap:25px;padding:13px 20px;background:var(--accent);color:white;border-radius:10px;font-size:14px;font-weight:700; }
+.hero-button:hover { background:var(--accent-strong); }
+.hero-button span { font-size:20px;line-height:1; }
+.hero-visual { position:relative;align-self:stretch;min-height:280px; }
+.hero-decor-ring { position:absolute;top:8%;left:18%;width:310px;max-width:80%;aspect-ratio:1;border:40px solid color-mix(in srgb,var(--accent) 11%,transparent);border-radius:50%; }
+.hero-decor-card { position:absolute;top:31%;left:28%;padding:28px 32px;width:235px;transform:rotate(-7deg);border-radius:18px;background:var(--panel);box-shadow:0 18px 56px #082a4d17;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px; }
+.hero-decor-card small { font-size:10px;color:var(--sub);letter-spacing:.1em;font-family:Arial,sans-serif;font-weight:700; }
+.hero-decor-card strong { font:850 60px Arial,sans-serif;letter-spacing:-.065em;color:var(--accent); }
+.hero-decor-card span { font-size:13px;color:var(--sub); }
+.hero-floating-badge { position:absolute;right:3%;bottom:16%;background:var(--accent);color:white;border-radius:100px;padding:9px 16px;font-weight:700;font-size:13px;transform:rotate(8deg); }
+/* Карточки фактов: три колонки на большом экране. */
+.facts { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:17px; }
+.fact-card { display:flex;flex-direction:column;gap:7px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:23px 27px 25px;min-height:127px; }
+.fact-number { position:absolute;right:23px;top:19px;color:var(--accent);opacity:.62;font-size:12px;font-weight:700; }
+.fact-caption { color:var(--sub);font-size:13px; }
+.fact-card strong { font-size:19px;letter-spacing:-.02em; }
+.content-section { padding-top:82px;scroll-margin-top:30px; }
+.section-heading { margin-bottom:28px; }
+.section-id { color:var(--accent); }
+.section-heading h2 { font-size:36px;line-height:1.2;letter-spacing:-.045em;margin:10px 0; }
+.section-heading p { color:var(--sub);font-size:15px;margin-bottom:0; }
+/* Сетка раздела «Об организации»: карточки различных размеров. */
+.about-grid { display:grid;grid-template-columns:1.25fr .75fr;gap:16px; }
+.content-card { background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:34px; }
+.card-label { color:var(--accent); }
+.content-card h3 { font-size:26px;letter-spacing:-.035em;line-height:1.22;margin:21px 0 12px; }
+.content-card p { color:var(--sub);max-width:650px;font-size:15px;line-height:1.76;margin-bottom:0; }
+.content-card .quiet-note { font-size:13px;border-left:3px solid var(--accent);padding-left:12px;margin-top:25px;color:var(--sub); }
+.content-card.compact-card { padding:34px; }
+.compact-card h3 { margin-bottom:8px; }
+.separator { height:1px;background:var(--line);margin:29px 0; }
+.content-card .card-bottom { margin-top:8px;font-size:16px;color:var(--ink);font-weight:600; }
+/* Три карточки-объяснения HTML / CSS / Go. */
+.steps-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+.step-card { border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:29px;display:flex;flex-direction:column;align-items:flex-start; }
+.step-icon { display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 17px 'Courier New',monospace;margin-bottom:20px; }
+.step-card strong { font-size:21px;margin-bottom:7px; }
+.step-card p { font-size:14px;color:var(--sub);margin:0;line-height:1.65; }
+/* Демонстрация пяти шрифтов. */
+.font-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:13px; }
+.font-sample { display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px 26px;min-height:141px; }
+.font-sample > span { font:800 10px Arial,sans-serif;color:var(--accent);letter-spacing:.12em; }
+.font-sample strong { font-size:clamp(19px,2.4vw,25px);font-weight:700;line-height:1.3;margin:10px 0 5px; }
+.font-sample small { color:var(--sub);font-size:12px; }
+.site-footer { display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:82px;padding:26px 0 38px;border-top:1px solid var(--line);font-size:12px;color:var(--sub); }
+.site-footer strong { color:var(--ink); }
+.footer-dot { margin:0 5px;color:var(--accent); }
+.site-footer a { font-weight:700; }
+/* Тема выбирается радиокнопкой, поэтому JS не нужен. */
+/* :has ищет выбранную радиокнопку ВНУТРИ body, меняет только переменные палитры. */
+body:has(#theme-verdana:checked) { --font:Verdana,Geneva,sans-serif;--accent:#117a78;--accent-strong:#0d6260;--accent-soft:#dcf4ef;--hero:#eaf7f4;--ink:#163935;--sub:#52736f;--line:#cfe4df; }
+body:has(#theme-georgia:checked) { --font:Georgia,'Times New Roman',serif;--accent:#7b4d83;--accent-strong:#613968;--accent-soft:#f0e5f1;--hero:#f4eef5;--ink:#33243a;--sub:#75647b;--line:#e4dae8; }
+body:has(#theme-trebuchet:checked) { --font:'Trebuchet MS',Arial,sans-serif;--accent:#b76930;--accent-strong:#915126;--accent-soft:#fff0df;--hero:#fff3e7;--ink:#432b19;--sub:#7d6554;--line:#ecdfd1; }
+body:has(#theme-times:checked) { --font:'Times New Roman',Times,serif;--accent:#596a82;--accent-strong:#394d67;--accent-soft:#ebeff5;--hero:#f1f3f6;--ink:#293340;--sub:#6b7480;--line:#dbe0e6; }
+body:has(#theme-courier:checked) { --font:'Courier New',Courier,monospace;--accent:#3f8755;--accent-strong:#2b6540;--accent-soft:#e6f5e8;--hero:#f1f7ed;--ink:#25382b;--sub:#5f7264;--line:#d5e6d5; }
+/* Synergy: красно-светлая палитра по референсу; данные о компании НЕ меняем. */
+body:has(#theme-synergy:checked) { --font:Arial,Helvetica,sans-serif;--accent:#ef1945;--accent-strong:#b80d30;--accent-soft:#ffe5e9;--page:#f5f3f3;--hero:#fff0f2;--ink:#202025;--sub:#68666b;--line:#e9d8db; }
+body:has(#theme-synergy:checked) .topbar { border-top:5px solid var(--accent);padding-top:21px; }
+body:has(#theme-synergy:checked) .brand-symbol { border-radius:3px;transform:rotate(-3deg); }
+body:has(#theme-synergy:checked) .hero:before { border-color:#ef19452a; }
+body:has(#theme-synergy:checked) .hero-visual { display:none; }
+body:has(#theme-synergy:checked) .hero { grid-template-columns:1.05fr .95fr;background:linear-gradient(115deg,#fff 5%,#fff0f3 80%); }
+/* Контент маскота и логотипа скрыт, пока не выбран переключатель Synergy. */
+.synergy-only { display:none; }
+body:has(#theme-synergy:checked) .synergy-only { display:flex; }
+.synergy-hero { position:relative;z-index:2;align-items:center;justify-content:center;gap:10px;padding-left:12px; }
+.synergy-intro { width:235px;position:relative;z-index:2; }
+.synergy-logo { width:200px;background:#fff;padding:6px;border-radius:8px; }
+.synergy-intro p { margin:18px 0;font-size:13px;color:#625b5d;line-height:1.55; }
+.synergy-alert { display:inline-block;padding:7px 10px;background:#ef1945;color:white;font:800 10px Arial,sans-serif;letter-spacing:.07em;border-radius:5px; }
+.mascot-frame { position:absolute;right:-21px;bottom:-45px;width:180px;height:195px;border-radius:28px;overflow:hidden;box-shadow:0 15px 40px #d04c5b22;border:4px solid white;transform:rotate(5deg);background:#f8f8f8; }
+.mascot-frame img { width:100%;height:100%;object-fit:cover; }
+/* Боковое выпадающее меню тем. */
+/* Меню тем закреплено справа относительно окна (position:fixed). */
+.theme-menu { position:fixed;right:20px;top:27px;z-index:50;width:0;height:0; }
+/* Кликабельный заголовок раскрывающегося HTML details. */
+.theme-toggle { position:absolute;right:0;top:0;display:flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;list-style:none;padding:12px 16px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 25px #0f233316;border-radius:11px;color:#263749;font:700 13px Arial,sans-serif;cursor:pointer; }
+.theme-toggle::-webkit-details-marker { display:none; }
+.palette-symbol { font-size:23px;line-height:1;color:#d92247; }
+.toggle-chevron { font-size:16px;color:#73859b; }
+.theme-menu[open] .toggle-chevron { transform:rotate(180deg); }
+/* Раскрытая панель выбора: вертикальная прокрутка при нехватке места. */
+.theme-panel { position:absolute;right:0;top:56px;width:320px;max-height:min(80vh,700px);overflow-y:auto;border-radius:17px;background:#fff;border:1px solid #e0e5eb;box-shadow:0 18px 62px #112c4240;padding:24px;color:#202d39;font-family:Arial,sans-serif; }
+.panel-kicker { color:#db2547;margin-bottom:8px; }
+.theme-panel h2 { font-size:24px;letter-spacing:-.04em;margin:0 0 8px; }
+.panel-desc { font-size:13px;color:#667789;line-height:1.5;margin:0 0 18px; }
+.theme-list { display:flex;flex-direction:column;gap:7px;padding:0;margin:0;border:0;min-width:0; }
+.theme-option { display:flex;align-items:center;gap:11px;padding:10px 10px;border:1px solid #e6eaed;border-radius:9px;cursor:pointer; }
+.theme-option:hover { background:#f6f7f9; }
+/* Подсвечиваем активную строку темы. */
+.theme-option:has(input:checked) { border-color:#b1bfcc;background:#f4f7fa;box-shadow:inset 0 0 0 1px #b1bfcc; }
+.theme-option input { margin:0;accent-color:#e71c42;flex-shrink:0; }
+.swatch { width:13px;height:24px;background:var(--swatch);border-radius:4px;flex-shrink:0; }
+.theme-option span:last-child { display:flex;flex-direction:column;line-height:1.32; }
+.theme-option strong { font-size:13px; }
+.theme-option small { margin-top:3px;font-size:11px;color:#647384; }
+.theme-option-secret { border-color:#f6bac6;background:#fff7f9; }
+.panel-note { margin:15px 0 0;font-size:11px;color:#8794a2; }
+/* МЕДИАЗАПРОС: для узких экранов слегка сокращаем шапку и размеры. */
+@media (max-width:1050px) {
+  .site-nav { display:none; }
+  .header-tag { margin-left:auto; }
+  .hero { padding:56px 45px; }
+  .hero-visual { transform:scale(.88);transform-origin:center; }
+  .synergy-intro { width:180px; }
+  .mascot-frame { right:-40px; }
+}
+/* Телефон: одна колонка, более узкие отступы, сокращённая навигация. */
+@media (max-width:760px) {
+  .site-wrap { padding:0 16px; }
+  .topbar { min-height:94px;padding:18px 0; }
+  .brand-symbol { width:39px;height:39px;font-size:22px; }
+  .brand-copy strong { font-size:19px; }
+  .brand-copy small { font-size:10px; }
+  .header-tag { display:none; }
+  .theme-menu { right:15px;top:23px; }
+  .theme-toggle { padding:9px 11px; }
+  .theme-toggle span:nth-child(2) { display:none; }
+  .theme-panel { width:min(320px,calc(100vw - 30px)); }
+  .hero { min-height:0;grid-template-columns:1fr;padding:40px 28px 35px; }
+  .hero h1 { font-size:clamp(43px,10vw,64px); }
+  .hero-lead { font-size:19px; }
+  .hero-description { font-size:14px; }
+  .hero-visual { display:none; }
+  .facts { grid-template-columns:1fr;gap:9px;margin-top:10px; }
+  .fact-card { min-height:80px;padding:16px 21px;gap:2px; }
+  .fact-card strong { font-size:18px; }
+  .content-section { padding-top:57px; }
+  .section-heading h2 { font-size:29px; }
+  .about-grid,.steps-grid,.font-grid { grid-template-columns:1fr; }
+  .content-card,.content-card.compact-card { padding:26px; }
+  .site-footer { align-items:flex-start;flex-direction:column;margin-top:55px;gap:6px; }
+  body:has(#theme-synergy:checked) .hero { grid-template-columns:1fr; }
+  .synergy-hero { margin-top:20px;padding:10px 0 0;min-height:145px;justify-content:flex-start; }
+  .synergy-intro { width:67%; }
+  .mascot-frame { right:-10px;bottom:-20px;width:120px;height:139px; }
+  .synergy-logo { width:180px; }
+}
+/* Уважение системной настройки уменьшения анимации. */
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }body {transition:none;} }
